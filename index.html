@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madeline Chua — L&D Leader & Executive Coach</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #243358;
+    --gold: #b8942e;
+    --gold-light: #d4af5a;
+    --gold-pale: #f5e9c8;
+    --white: #ffffff;
+    --off-white: #f8f6f1;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 24px rgba(26,39,68,0.10);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,39,68,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 60px;
+  }
+  .nav-brand { color: var(--gold-light); font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #0e1d3d 60%, #1a3a5c 100%);
+    display: flex; align-items: center; justify-content: center;
+    padding: 80px 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(184,148,46,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; width: 100%;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem;
+    align-items: center;
+  }
+  .hero-photo-wrap {
+    display: flex; justify-content: center;
+  }
+  .hero-photo-ring {
+    position: relative; display: inline-block;
+  }
+  .hero-photo-ring::before {
+    content: '';
+    position: absolute; inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0%, var(--gold-light) 40%, var(--navy-light) 60%, var(--gold) 100%);
+    animation: spin 12s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-photo {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    object-fit: cover; object-position: center top;
+    position: relative; z-index: 1;
+    border: 5px solid var(--navy);
+  }
+  .hero-text { color: var(--white); }
+  .hero-eyebrow {
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.75rem; font-weight: 600;
+  }
+  .hero-name {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--gold-light); }
+  .hero-title {
+    font-size: 1.05rem; color: rgba(255,255,255,0.75);
+    border-left: 3px solid var(--gold); padding-left: 1rem;
+    margin: 1rem 0 1.5rem; line-height: 1.5;
+  }
+  .hero-summary {
+    font-size: 0.95rem; color: rgba(255,255,255,0.7);
+    margin-bottom: 2rem; max-width: 480px;
+  }
+  .hero-contacts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+  .contact-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px; padding: 0.45rem 1rem;
+    font-size: 0.83rem; color: rgba(255,255,255,0.85);
+    text-decoration: none; transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-pill:hover { background: rgba(184,148,46,0.2); border-color: var(--gold); }
+  .contact-pill svg { flex-shrink: 0; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.75rem 1.75rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.9rem; text-decoration: none;
+    transition: background 0.2s, transform 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.4); color: var(--white);
+    padding: 0.75rem 1.75rem; border-radius: 50px;
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800; color: var(--navy); margin-bottom: 1rem;
+  }
+  .section-divider {
+    width: 50px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px; margin-bottom: 2.5rem;
+  }
+
+  /* ── STATS ── */
+  #stats { background: var(--navy); padding: 4rem 2rem; }
+  .stats-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2rem;
+  }
+  .stat-card {
+    text-align: center; padding: 1.5rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-card:last-child { border-right: none; }
+  .stat-number {
+    font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800;
+    color: var(--gold-light); line-height: 1;
+    display: flex; align-items: flex-end; justify-content: center; gap: 2px;
+  }
+  .stat-suffix { font-size: 1.8rem; }
+  .stat-label { color: rgba(255,255,255,0.6); font-size: 0.83rem; margin-top: 0.5rem; letter-spacing: 0.5px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--off-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--text-light); margin-bottom: 1rem; font-size: 1rem; }
+  .caps-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+  }
+  .cap-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--white); border-radius: 10px;
+    padding: 0.7rem 1rem; font-size: 0.83rem;
+    border: 1px solid rgba(184,148,46,0.15);
+    box-shadow: var(--shadow);
+  }
+  .cap-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── SKILLS RADAR ── */
+  #skills { background: var(--white); }
+  .skills-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+  .radar-wrap {
+    position: relative; max-width: 420px; margin: 0 auto;
+  }
+  .radar-overlay-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .skills-list { display: flex; flex-direction: column; gap: 1rem; }
+  .skill-bar-item {}
+  .skill-bar-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.88rem; font-weight: 600; color: var(--navy); }
+  .skill-bar-track { height: 7px; background: #e8e3d5; border-radius: 50px; overflow: hidden; }
+  .skill-bar-fill {
+    height: 100%; border-radius: 50px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    width: 0; transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ── TIMELINE SLIDER ── */
+  #timeline { background: var(--navy); padding: 5rem 2rem; }
+  #timeline .section-title { color: var(--white); }
+  #timeline .section-label { color: var(--gold-light); }
+  .timeline-container { max-width: 900px; margin: 0 auto; }
+  .timeline-display {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 2rem;
+    min-height: 200px; margin-bottom: 2rem;
+    transition: all 0.4s ease;
+  }
+  .timeline-year-badge {
+    font-size: 3rem; font-weight: 800; color: var(--gold-light);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-size: 1.15rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem;
+  }
+  .timeline-company {
+    font-size: 0.9rem; color: var(--gold); margin-bottom: 1rem; font-weight: 600;
+  }
+  .timeline-desc { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .timeline-tag {
+    padding: 0.3rem 0.8rem; border-radius: 50px;
+    background: rgba(184,148,46,0.2); border: 1px solid rgba(184,148,46,0.4);
+    font-size: 0.75rem; color: var(--gold-light);
+  }
+  /* Slider track */
+  .slider-wrap { padding: 1rem 0 2rem; }
+  .slider-track-outer {
+    position: relative; height: 60px; cursor: pointer;
+  }
+  .slider-line {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    left: 0; right: 0; height: 3px;
+    background: rgba(255,255,255,0.15); border-radius: 2px;
+  }
+  .slider-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 0.2s;
+  }
+  .slider-dots { position: absolute; top: 50%; transform: translateY(-50%); left: 0; right: 0; }
+  .slider-dot {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); border: 2px solid rgba(255,255,255,0.4);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .slider-dot.active { background: var(--gold-light); border-color: var(--gold-light); transform: translate(-50%, -50%) scale(1.4); }
+  .slider-dot.passed { background: var(--gold); border-color: var(--gold); }
+  .slider-handle {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold-light); border: 4px solid var(--white);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    cursor: grab; z-index: 10; transition: left 0.2s;
+  }
+  .slider-handle:active { cursor: grabbing; transform: translate(-50%, -50%) scale(1.15); }
+  .slider-years { display: flex; justify-content: space-between; margin-top: 0.75rem; }
+  .slider-year-label { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+  .slider-year-label.active { color: var(--gold-light); font-weight: 700; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--off-white); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 1.75rem 2rem; box-shadow: var(--shadow);
+    border-left: 4px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, border-color 0.2s;
+  }
+  .exp-card.visible { opacity: 1; transform: translateY(0); }
+  .exp-card:hover { border-left-color: var(--gold); transform: translateX(4px); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-company { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.2rem; }
+  .exp-role { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .exp-date { font-size: 0.8rem; color: var(--text-light); background: var(--off-white); padding: 0.3rem 0.8rem; border-radius: 50px; white-space: nowrap; font-weight: 600; }
+  .exp-bullets { margin-top: 1rem; padding-left: 1.2rem; }
+  .exp-bullets li { font-size: 0.88rem; color: var(--text-light); margin-bottom: 0.4rem; }
+  .exp-achievements {
+    margin-top: 0.75rem; padding: 0.75rem 1rem;
+    background: var(--gold-pale); border-radius: 8px;
+    font-size: 0.83rem; color: #7a6020;
+  }
+  .exp-achievements strong { display: block; margin-bottom: 0.3rem; color: var(--gold); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--white); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .edu-card {
+    background: var(--off-white); border-radius: var(--radius);
+    padding: 1.25rem 1.5rem; display: flex; gap: 1rem;
+    border: 1px solid rgba(184,148,46,0.15);
+    opacity: 0; transform: translateY(15px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .edu-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+  .edu-org { font-size: 0.78rem; color: var(--text-light); }
+  .edu-year { font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-top: 0.3rem; }
+
+  /* ── AWARDS ── */
+  #awards { background: linear-gradient(135deg, var(--navy) 0%, #0e1d3d 100%); padding: 4rem 2rem; }
+  #awards .section-title { color: var(--white); }
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+  .award-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(184,148,46,0.25);
+    border-radius: var(--radius); padding: 1.5rem;
+    text-align: center; transition: transform 0.2s, background 0.2s;
+  }
+  .award-card:hover { transform: translateY(-4px); background: rgba(184,148,46,0.1); }
+  .award-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .award-title { font-size: 0.88rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+  .award-org { font-size: 0.78rem; color: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a1225; color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── FADE IN OBSERVER ── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    .hero-photo { width: 180px; height: 180px; }
+    .hero-contacts { justify-content: center; }
+    .hero-cta { justify-content: center; }
+    .hero-title { border-left: none; padding-left: 0; border-top: 3px solid var(--gold); padding-top: 0.75rem; }
+    .hero-summary { margin: 0 auto 2rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .radar-wrap { max-width: 300px; }
+    .nav-links { display: none; position: absolute; top: 60px; left: 0; right: 0; background: var(--navy); flex-direction: column; padding: 1rem 2rem; gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .exp-header { flex-direction: column; }
+    .stat-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .stat-card:last-child { border-bottom: none; }
+    .caps-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">MC</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#awards">Awards</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring">
+        <img src="Madeline_best RGB.jpeg" alt="Madeline Chua" class="hero-photo">
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="hero-eyebrow">Learning &amp; Development Leader</div>
+      <h1 class="hero-name">Madeline <span>Chua</span></h1>
+      <div class="hero-title">
+        Trainer &nbsp;|&nbsp; Executive Coach &nbsp;|&nbsp; Capability Builder
+      </div>
+      <p class="hero-summary">
+        20+ years shaping workforce capability across APAC's leading banks. Passionate about unlocking human potential through purposeful learning, leadership development, and transformative coaching.
+      </p>
+      <div class="hero-contacts">
+        <a href="tel:+6594300630" class="contact-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.7 12.42 19.79 19.79 0 0 1 1.65 3.9a2 2 0 0 1 2-2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +65 9430 0630
+        </a>
+        <a href="mailto:yasige@me.com" class="contact-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          yasige@me.com
+        </a>
+        <a href="https://www.linkedin.com/in/madelinechua/" target="_blank" class="contact-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <span class="contact-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Singapore
+        </span>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:yasige@me.com" class="btn-primary">Get In Touch</a>
+        <a href="https://www.linkedin.com/in/madelinechua/" target="_blank" class="btn-outline">View LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="20">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="7000">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Employees Impacted</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="13">0</span></div>
+      <div class="stat-label">APAC Markets</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="4" data-decimal="true">0</span><span class="stat-suffix">/5</span></div>
+      <div class="stat-label">Avg Satisfaction Rating</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Workshop Participants</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-number"><span class="counter" data-target="100">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Professionals Coached</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Passionate About <br>People &amp; Learning</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>I am a <strong>Learning &amp; Development professional with over 20 years of experience</strong> in banking and regional learning delivery across APAC. My career spans facilitation, leadership development, onboarding, and regulatory learning programmes that develop workforce capability at scale.</p>
+        <p>I have a proven track record partnering with senior stakeholders to design and implement <strong>large-scale learning initiatives impacting over 7,000 employees across 13 APAC markets</strong>. My approach blends strategic thinking with hands-on facilitation, ensuring learning translates into measurable performance outcomes.</p>
+        <p>As a <strong>Certified Executive Coach</strong> and <strong>Master NLP Practitioner</strong>, I bring a coaching-led perspective to every learning intervention — helping professionals grow not just their skills, but their self-awareness and leadership identity.</p>
+      </div>
+      <div class="fade-in">
+        <div style="font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:1rem;">Core Capabilities</div>
+        <div class="caps-grid">
+          <div class="cap-item"><div class="cap-dot"></div>Facilitation &amp; Learning Delivery</div>
+          <div class="cap-item"><div class="cap-dot"></div>Leadership Development</div>
+          <div class="cap-item"><div class="cap-dot"></div>Curriculum Design</div>
+          <div class="cap-item"><div class="cap-dot"></div>Virtual &amp; ILT Training</div>
+          <div class="cap-item"><div class="cap-dot"></div>Stakeholder Engagement</div>
+          <div class="cap-item"><div class="cap-dot"></div>Learning Governance</div>
+          <div class="cap-item"><div class="cap-dot"></div>Workforce Onboarding</div>
+          <div class="cap-item"><div class="cap-dot"></div>Programme Evaluation</div>
+          <div class="cap-item"><div class="cap-dot"></div>Executive Coaching</div>
+          <div class="cap-item"><div class="cap-dot"></div>Community of Practice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS RADAR -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skill Profile</h2>
+    <div class="section-divider"></div>
+    <div class="skills-layout">
+      <div class="radar-wrap fade-in">
+        <canvas id="radarChart" width="420" height="420"></canvas>
+      </div>
+      <div class="skills-list fade-in">
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Facilitation &amp; Training</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Leadership Development</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Executive Coaching</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Curriculum Design</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Stakeholder Engagement</span><span>87%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Regulatory &amp; Compliance L&amp;D</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span>Learning Analytics</span><span>82%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER TIMELINE SLIDER -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label">Career Journey</div>
+    <h2 class="section-title" style="color:var(--white)">25 Years in the Making</h2>
+    <div class="section-divider"></div>
+    <div class="timeline-container">
+      <div class="timeline-display" id="timelineDisplay">
+        <!-- filled by JS -->
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-track-outer" id="sliderTrack">
+          <div class="slider-line">
+            <div class="slider-fill" id="sliderFill"></div>
+          </div>
+          <div class="slider-dots" id="sliderDots"></div>
+          <div class="slider-handle" id="sliderHandle"></div>
+        </div>
+        <div class="slider-years" id="sliderYears"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="section-divider"></div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">YASIGE International Pte Ltd</div>
+            <div class="exp-role">Lead Trainer &amp; Learning Consultant</div>
+          </div>
+          <div class="exp-date">Apr 2025 – Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Design and facilitate leadership development programmes and workshops for corporate and community audiences.</li>
+          <li>Deliver training sessions focused on leadership effectiveness, communication, collaboration and professional development.</li>
+          <li>Provide coaching support for professionals navigating leadership growth and career transitions.</li>
+          <li>Facilitate group learning sessions that strengthen workplace effectiveness and team collaboration.</li>
+        </ul>
+        <div class="exp-achievements">
+          <strong>🏆 Key Achievements</strong>
+          500+ participants impacted across corporate &amp; community settings · Coached 100+ professionals in leadership &amp; career development
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Crédit Agricole CIB — Human Resources</div>
+            <div class="exp-role">Learning &amp; Development Lead, Vice President</div>
+          </div>
+          <div class="exp-date">Jul 2024 – Apr 2025</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Led regional and local learning initiatives supporting leadership development &amp; organisational capability in the Corporate &amp; Investment Banking division.</li>
+          <li>Partnered with HR and senior management to implement learning strategies aligned with workforce capability needs.</li>
+          <li>Designed and implemented leadership development and onboarding programmes to strengthen organisational learning culture.</li>
+          <li>Managed vendor partnerships and participated in DEI initiatives across the organisation.</li>
+        </ul>
+        <div class="exp-achievements">
+          <strong>🏆 Key Achievements</strong>
+          Increased DEI participation by 20% · Boosted employee engagement survey participation from 81% to 90%
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">BNP Paribas Singapore — APAC HR L&amp;D</div>
+            <div class="exp-role">Trainer, Program Manager &amp; Learning Partner, Vice President</div>
+          </div>
+          <div class="exp-date">Dec 2014 – May 2023</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Led regional capability-building initiatives across <strong>13 APAC markets</strong>, supporting regulatory governance and professional development in the CIB division.</li>
+          <li>Project lead for governance and implementation of mandatory training impacting <strong>7,000+ employees</strong>.</li>
+          <li>Served as in-house trainer for Compliance, Conduct Risk and Cyber Security across regional teams.</li>
+          <li>Partnered with IBF to design certification frameworks for wealth management programmes.</li>
+          <li>Formed and coordinated the APAC L&amp;D working group across Country L&amp;D managers.</li>
+        </ul>
+        <div class="exp-achievements">
+          <strong>🏆 Key Achievements</strong>
+          4.9/5 participant satisfaction · "Conduct at CIB" &amp; "IT Security Masterclass" trained 1,600+ employees annually · IBF Certified Private Banker Learning Path · 4.8/5 compliance programme scores · Coached 40+ compliance officers
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">China CITIC Bank International Limited — Compliance</div>
+            <div class="exp-role">Compliance Assistant Vice President</div>
+          </div>
+          <div class="exp-date">Sep 2013 – Nov 2014</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Provided compliance advisory and learning consultancy supporting FATCA and PDPA regulatory frameworks.</li>
+          <li>Designed and delivered compliance training programmes strengthening regulatory awareness and governance standards.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">United Overseas Bank — Group Retail, Regulatory Assurance</div>
+            <div class="exp-role">Regulatory Assurance Officer, Vice President</div>
+          </div>
+          <div class="exp-date">Sep 2006 – Aug 2013</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Led development and delivery of AML/CFT training programmes impacting over <strong>1,000 bankers</strong>.</li>
+          <li>Provided regulatory advisory support to frontline banking teams and strengthened stakeholder engagement between compliance and business units.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">Citibank Singapore Limited — Global Consumer Banking</div>
+            <div class="exp-role">Process Compliance Manager · Assistant Manager (Customer Service) · Personal Banker</div>
+          </div>
+          <div class="exp-date">Jun 2001 – Sep 2006</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Held progressive roles across Consumer Banking with increasing responsibility in compliance, training and frontline leadership.</li>
+          <li>Supported staff capability development, onboarding, compliance awareness and operational training across Consumer Banking teams.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div><div class="edu-title">Master in Boundary-Crossing Learning &amp; Leadership (MBX)</div><div class="edu-org">National University of Social Sciences</div><div class="edu-year">In Progress (Expected 2027)</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg></div>
+        <div><div class="edu-title">Advanced Certificate in Learning &amp; Performance (ACLP)</div><div class="edu-org">Institute of Adult Learning</div><div class="edu-year">Jan 2026</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div><div class="edu-title">Certified Executive Coach</div><div class="edu-org">International Association of Coaching Institutes (ICI)</div><div class="edu-year">Feb 2024</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="edu-title">Certified Life Coach</div><div class="edu-org">International Association of Coaching Institutes (ICI)</div><div class="edu-year">Jul 2021</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg></div>
+        <div><div class="edu-title">HR Graduate &amp; HR Analytics Certificate</div><div class="edu-org">Singapore Management University</div><div class="edu-year">Dec 2020</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+        <div><div class="edu-title">Certified Master Practitioner in NLP</div><div class="edu-org">Minds Transformation Pte Ltd</div><div class="edu-year">Aug 2018</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><div class="edu-title">Professional Career Coach Certificate</div><div class="edu-org">International Coach Academy &amp; Centre of Career Excellence</div><div class="edu-year">Mar 2018</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="edu-title">Specialist Diploma in AML (FICS) with Merit</div><div class="edu-org">International Compliance Association Singapore</div><div class="edu-year">Jun 2013</div></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af5a" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg></div>
+        <div><div class="edu-title">Bachelor of Business Administration (2nd Lower Hons.)</div><div class="edu-org">National University of Singapore</div><div class="edu-year">2001</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Achievements &amp; Awards</h2>
+    <div class="section-divider"></div>
+    <div class="awards-grid">
+      <div class="award-card fade-in">
+        <div class="award-icon">🥇</div>
+        <div class="award-title">HR Excellence Awards — Gold &amp; Silver</div>
+        <div class="award-org">Training, Learning &amp; Development · BNP Paribas · 2015–2019</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">🏅</div>
+        <div class="award-title">Frontline Trainer Appreciation Award</div>
+        <div class="award-org">United Overseas Bank · 2011–2013</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">🥈</div>
+        <div class="award-title">Citigroup Excellence Group — Silver Award</div>
+        <div class="award-org">Citibank Singapore · 2006</div>
+      </div>
+      <div class="award-card fade-in">
+        <div class="award-icon">⭐</div>
+        <div class="award-title">Citi-Model Awards</div>
+        <div class="award-org">Citibank Singapore · 2002–2005</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem;">
+    <strong style="color:var(--gold-light)">Madeline Chua</strong> &nbsp;·&nbsp; Learning &amp; Development Leader &nbsp;·&nbsp; Singapore
+  </p>
+  <p><a href="mailto:yasige@me.com">yasige@me.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/madelinechua/" target="_blank">linkedin.com/in/madelinechua</a></p>
+</footer>
+
+<script>
+// ─── NAV TOGGLE ───────────────────────────────
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ─── INTERSECTION OBSERVER ────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Trigger counters
+      if (e.target.classList.contains('stat-card')) {
+        triggerCounter(e.target);
+      }
+      // Trigger skill bars
+      if (e.target.closest('#skills')) {
+        triggerBars();
+      }
+      // Trigger radar
+      if (e.target.querySelector && e.target.querySelector('#radarChart')) {
+        triggerRadar();
+      }
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in, .exp-card, .edu-card').forEach(el => io.observe(el));
+
+// ─── STAT COUNTERS ───────────────────────────
+let countersTriggered = new Set();
+
+function triggerCounter(card) {
+  const counter = card.querySelector('.counter');
+  if (!counter || countersTriggered.has(counter)) return;
+  countersTriggered.add(counter);
+
+  const target = parseFloat(counter.dataset.target);
+  const isDecimal = counter.dataset.decimal === 'true';
+  const duration = 1800;
+  const start = performance.now();
+
+  function step(ts) {
+    const progress = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const value = target * ease;
+
+    if (isDecimal) {
+      counter.textContent = value.toFixed(1);
+    } else if (target >= 1000) {
+      counter.textContent = Math.round(value).toLocaleString();
+    } else {
+      counter.textContent = Math.round(value);
+    }
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// Also observe each stat card individually
+document.querySelectorAll('.stat-card').forEach(card => io.observe(card));
+
+// ─── SKILL BARS ──────────────────────────────
+let barsTriggered = false;
+function triggerBars() {
+  if (barsTriggered) return;
+  barsTriggered = true;
+  document.querySelectorAll('.skill-bar-fill').forEach((bar, i) => {
+    setTimeout(() => {
+      bar.style.width = bar.dataset.width + '%';
+    }, i * 100);
+  });
+}
+
+// ─── RADAR CHART ─────────────────────────────
+let radarTriggered = false;
+let radarChart = null;
+
+function triggerRadar() {
+  if (radarTriggered) return;
+  radarTriggered = true;
+
+  const ctx = document.getElementById('radarChart').getContext('2d');
+  const labels = [
+    'Facilitation', 'Leadership\nDev', 'Coaching',
+    'Curriculum\nDesign', 'Stakeholder\nEngagement', 'Regulatory\nL&D', 'Analytics'
+  ];
+  const data = [95, 92, 90, 88, 87, 85, 82];
+
+  // Animate from zero
+  let progress = 0;
+  const animData = data.map(() => 0);
+
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Skill Level',
+        data: animData,
+        backgroundColor: 'rgba(184,148,46,0.15)',
+        borderColor: '#b8942e',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#d4af5a',
+        pointBorderColor: '#fff',
+        pointHoverBackgroundColor: '#fff',
+        pointHoverBorderColor: '#d4af5a',
+        pointRadius: 5,
+        pointHoverRadius: 7,
+      }]
+    },
+    options: {
+      responsive: true,
+      animation: { duration: 0 },
+      scales: {
+        r: {
+          min: 0, max: 100,
+          ticks: { stepSize: 25, display: false },
+          grid: { color: 'rgba(26,39,68,0.1)' },
+          angleLines: { color: 'rgba(26,39,68,0.12)' },
+          pointLabels: {
+            color: '#1a2744',
+            font: { size: 11, weight: '600', family: 'Segoe UI, sans-serif' }
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => `${ctx.raw}%`
+          }
+        }
+      }
+    }
+  });
+
+  // Scroll-driven draw animation
+  let startTime = null;
+  const duration = 1600;
+
+  function animateRadar(ts) {
+    if (!startTime) startTime = ts;
+    const p = Math.min((ts - startTime) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    radarChart.data.datasets[0].data = data.map(v => v * ease);
+    radarChart.update('none');
+    if (p < 1) requestAnimationFrame(animateRadar);
+  }
+  requestAnimationFrame(animateRadar);
+}
+
+// Observe the skills section
+const skillsSection = document.getElementById('skills');
+const skillsObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    triggerBars();
+    triggerRadar();
+    skillsObs.disconnect();
+  }
+}, { threshold: 0.2 });
+skillsObs.observe(skillsSection);
+
+// ─── CAREER TIMELINE SLIDER ──────────────────
+const milestones = [
+  {
+    year: 2001,
+    role: 'Personal Banker & Customer Service Manager',
+    company: 'Citibank Singapore Limited',
+    desc: 'Launched a distinguished banking career at Citibank, developing expertise in client engagement, compliance and operational leadership across Consumer Banking.',
+    tags: ['Banking', 'Customer Service', 'Compliance', 'Operations']
+  },
+  {
+    year: 2006,
+    role: 'Regulatory Assurance Officer, Vice President',
+    company: 'United Overseas Bank — Group Retail',
+    desc: 'Transitioned into regulatory training and compliance, leading delivery of AML/CFT programmes that impacted over 1,000 bankers and built deep stakeholder engagement capabilities.',
+    tags: ['AML/CFT Training', 'Regulatory', 'VP Role', '1,000+ Trained']
+  },
+  {
+    year: 2013,
+    role: 'Compliance Assistant Vice President',
+    company: 'China CITIC Bank International Limited',
+    desc: 'Expanded compliance expertise, delivering advisory and learning consultancy to support implementation of critical regulatory frameworks including FATCA and PDPA.',
+    tags: ['FATCA', 'PDPA', 'Compliance Advisory', 'Regulatory Frameworks']
+  },
+  {
+    year: 2014,
+    role: 'Trainer, Program Manager & Learning Partner, VP',
+    company: 'BNP Paribas Singapore — APAC HR L&D',
+    desc: 'The defining chapter: 9 years leading capability-building across 13 APAC markets, impacting 7,000+ employees. Designed award-winning programmes, achieved 4.9/5 satisfaction, and built a regional L&D community of practice.',
+    tags: ['13 APAC Markets', '7,000+ Employees', '4.9/5 Rating', 'HR Excellence Award', 'IBF Partnership']
+  },
+  {
+    year: 2023,
+    role: 'Professional Development Break',
+    company: 'Deepening Coaching Mastery',
+    desc: 'A purposeful sabbatical to deepen executive coaching expertise and leadership development capabilities, providing pro-bono coaching to professionals navigating transitions.',
+    tags: ['Executive Coaching', 'Leadership', 'Personal Growth', 'Consulting']
+  },
+  {
+    year: 2024,
+    role: 'Learning & Development Lead, Vice President',
+    company: 'Crédit Agricole CIB — Human Resources',
+    desc: 'Returned to corporate L&D as VP, driving regional leadership development and onboarding programmes. Boosted engagement survey participation from 81% to 90% and increased DEI participation by 20%.',
+    tags: ['Regional L&D', 'DEI', 'VP Role', '+20% DEI Engagement']
+  },
+  {
+    year: 2025,
+    role: 'Lead Trainer & Learning Consultant',
+    company: 'YASIGE International Pte Ltd',
+    desc: 'Founded own consultancy, bringing 20+ years of APAC banking L&D expertise to corporate and community clients. Coaching 100+ professionals and delivering workshops to 500+ participants.',
+    tags: ['Consultancy', '500+ Participants', '100+ Coached', 'Leadership Workshops']
+  }
+];
+
+let currentIdx = 0;
+const track = document.getElementById('sliderTrack');
+const handle = document.getElementById('sliderHandle');
+const fill = document.getElementById('sliderFill');
+const display = document.getElementById('timelineDisplay');
+const dotsContainer = document.getElementById('sliderDots');
+const yearsContainer = document.getElementById('sliderYears');
+
+function getPercent(idx) {
+  return (idx / (milestones.length - 1)) * 100;
+}
+
+function renderTimeline(idx) {
+  currentIdx = idx;
+  const m = milestones[idx];
+  const pct = getPercent(idx);
+
+  display.innerHTML = `
+    <div class="timeline-year-badge">${m.year}</div>
+    <div class="timeline-role">${m.role}</div>
+    <div class="timeline-company">${m.company}</div>
+    <div class="timeline-desc">${m.desc}</div>
+    <div class="timeline-tags">${m.tags.map(t => `<span class="timeline-tag">${t}</span>`).join('')}</div>
+  `;
+
+  fill.style.width = pct + '%';
+  handle.style.left = pct + '%';
+
+  document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === idx);
+    dot.classList.toggle('passed', i < idx);
+  });
+  document.querySelectorAll('.slider-year-label').forEach((lbl, i) => {
+    lbl.classList.toggle('active', i === idx);
+  });
+}
+
+// Build dots and year labels
+milestones.forEach((m, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'slider-dot';
+  dot.style.left = getPercent(i) + '%';
+  dot.addEventListener('click', () => renderTimeline(i));
+  dotsContainer.appendChild(dot);
+
+  const lbl = document.createElement('div');
+  lbl.className = 'slider-year-label';
+  lbl.textContent = m.year;
+  yearsContainer.appendChild(lbl);
+});
+
+// Handle drag
+function getIdxFromX(clientX) {
+  const rect = track.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  return Math.round(pct * (milestones.length - 1));
+}
+
+let dragging = false;
+
+handle.addEventListener('mousedown', (e) => { dragging = true; e.preventDefault(); });
+handle.addEventListener('touchstart', (e) => { dragging = true; }, { passive: true });
+
+document.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  renderTimeline(getIdxFromX(e.clientX));
+});
+document.addEventListener('touchmove', (e) => {
+  if (!dragging) return;
+  renderTimeline(getIdxFromX(e.touches[0].clientX));
+}, { passive: true });
+document.addEventListener('mouseup', () => { dragging = false; });
+document.addEventListener('touchend', () => { dragging = false; });
+
+track.addEventListener('click', (e) => {
+  if (e.target === handle) return;
+  renderTimeline(getIdxFromX(e.clientX));
+});
+
+// Init
+renderTimeline(0);
+
+// Auto-advance on first load for visual delight
+let autoPlayed = false;
+const timelineObs = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting && !autoPlayed) {
+    autoPlayed = true;
+    let i = 0;
+    const interval = setInterval(() => {
+      i++;
+      if (i >= milestones.length) { clearInterval(interval); return; }
+      renderTimeline(i);
+    }, 700);
+  }
+}, { threshold: 0.4 });
+timelineObs.observe(document.getElementById('timeline'));
+
+</script>
+</body>
+</html>
